@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/gestion.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+    <title>Document</title>
+</head>
+<body>
+    <header class="header-mini">
+        <a href="pages/profil.html"><img src="https://i.pinimg.com/736x/7d/2c/7b/7d2c7b15ae3613220f5a9568c46666ed.jpg" class=" avatar " alt=""></a> 
+        <h1>Acceuil</h1>
+   </header>
+    <main>
+        <!--rajouter une zone image qu'on peu modifier-->
+        <form  class="form-categorie" action="">
+            <fieldset> <!--ajout d'un champ pour image-->
+                
+                <label for="titre_categorie" class="label-un"> Nom : </label>
+                <input class="" type="text" id="titre_categorie" name="titre_categorie" required placeholder="Loisir, sport etc...">
+
+                <label for="somme_categorie" class=""> Somme </label>
+                <input class="" type="number" id="titre_categorie" name="somme_categorie" required placeholder="00,00">
+
+                <label for="detail_categorie" class=""> détail : </label>
+                <input class="" type="text" id="detail_categorie" name="détail_categorie" required>
+
+                <div class="button-box">
+                    <button class="btn-ajout btn-envoie"> envoyer </button>
+                    <button class="btn-envoie btn-annul"> annuler </button>
+                    <button class="btn-envoie btn-supp"> supprimer </button>
+                </div>
+
+            </fieldset>
+        </form>
+    </main>
+</body>
+</html>
