@@ -6,6 +6,8 @@ function sessionOn() {
   if(!userCo) {
     window.location.href= "log.html"
   }
+  const hello = document.getElementById("hi");
+  if (hello) zone.textContent = `Bonjour ${userCo.nom} !`;
 
 }
 
