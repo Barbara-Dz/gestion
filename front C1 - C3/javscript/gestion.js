@@ -131,6 +131,7 @@ class Categorie {
 
   }
 };
+
 function saveCategorie(newCategorie){
   const categories = JSON.parse(localStorage.getItem("categories")) || [];
   categories.push(newCategorie)
@@ -157,6 +158,43 @@ function ajoutCategorie(){
 
 //ajout affichage des categories enregistrer + systeme d'image + systeme d'alert si dépasse la somme total du portefeuille 
 
+function affichageCategorie() {
 
+  // on lie nos différent éléments l'un au local storage, l'autre sur notre doc html
+  const categories = JSON.parse(localStorage.getItem("categories")) || [];
+  const listeCategorie = document.getElementById("liste-categories");
+  
+  //on vide notre contenaire pour éviter les erreurs
+  listeCategorie.querySelectorAll(".vignette").forEach(v => v.remove());
+  
+  //on parcourt notre tableau
+  categories.forEach( categorie => {
+    
+    // on crée notre container
+    const vignette = document.createElement("div");
+    vignette.classList.add("vignette");
+    
+    //pour chaque element de notre tableau on affiche l'info dans le container
+    const image = document.createElement("img")
+    image.src=categorie.image;
+    image.alt = "description";
+    vignette.appendChild(image)
+
+    const titre = document.createElement("p");
+    titre.textContent = categorie.nom;
+    vignette.appendChild(titre);
+
+    const somme = document.createElement("p");
+    somme.textContent = `${categorie.somme} $`;
+    vignette.appendChild(somme);
+
+    //on l'ajoute à notre listecategorie pour l'inséré dans le html
+    listeCategorie.appendChild(vignette); 
+    
+  });
+    
+
+}
+// a modifier pour rajouter le lien vers le detail + image
 
 //ajout de transaction //
