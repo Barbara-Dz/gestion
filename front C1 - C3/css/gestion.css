@@ -639,8 +639,8 @@ body {
 
 /*formulaire ajout somme */
 
-.carte-portefeuille {
-    width: 400px ; / mettre un clamp
+.carte-portefeuille [open] {
+    width: 400px ; /* mettre un clamp*/
     height: 400px;
     background-color: var(--surface) ;
     border-radius: var(--bord);
