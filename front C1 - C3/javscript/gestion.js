@@ -262,27 +262,30 @@ function ajoutTransaction(){ //idem que ajout categorie a voir pour explication
 
 
 function viewTransaction() {
-  const liste = document.getElementById(""); // on rajoute le bon idée - on lie a notre page html
+  const liste = document.getElementById(""); // on rajoute le bon id - on lie a notre page html
   liste.innerHTML = "" 
 
   const transations = getTransaction(); //on ouvre notre tableau/ le cherche dans le local storage
 
   getCategories().forEach((c) => {
-    const titre = document.createElement("h3");
+    const card = document.createElement("div");
+    const titre = document.createElement("h2");
     titre.textContent = c.nom;
-    liste.appendChild(titre);
+    card.appendChild(titre);
 
-
-
-    depenses
-      .filter(d => d.categorieId === c.id) // seulement les dépenses de cette catégorie
+    transactions // cette écriture permet de ne pas le récrire et on y accorche les methode sur les ligne dessous
+      .filter(d => d.categorieId === c.id) // seulement les dépenses de cette catégorie le i.cat === c.id fait le lien entre la catégorie et sa transaction
       .forEach((d) => {
-        const li = document.createElement("li");
-        li.textContent = `${d.nom} : ${d.somme} € (${d.description})`;
-        ul.appendChild(li);
+        const depense = document.createElement("p");
+        depense.textContent = `${d.somme} €`;
+        card.appendChild(depense);
+
+        const detail = document.createElement("span");
+        detail.textContent = d.description
+        card.appendChild(detail);
+        
       });
 
-    liste.appendChild(ul);
+    liste.appendChild(card);// on injecte notre code sur notre zone déterminé par liste plus haut
   });
-}
 }
